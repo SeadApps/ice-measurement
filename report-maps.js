@@ -169,14 +169,15 @@
     var t1 = fitLine((opts.facility + " · " + opts.sheet).toUpperCase(), 52, 34, room, function (n) { return "800 " + n + "px Arial, sans-serif"; });
     c.fillStyle = T.ink; c.font = "800 " + t1.size + "px Arial, sans-serif"; c.fillText(t1.text, pad, pad + 48);
     var d = new Date(opts.round.date);
-    var when = d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" }) + " · " + d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+    var when = d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
     var t2 = fitLine("LATEST ROUND  " + when.toUpperCase(), 30, 20, room, function (n) { return "600 " + n + "px " + MONO; });
     c.fillStyle = "#ffb000"; c.font = "600 " + t2.size + "px " + MONO; c.fillText(t2.text, pad, pad + 92);
     var x = W - pad;
     stats.slice().reverse().forEach(function (q) {
       c.textAlign = "right"; c.fillStyle = "#ffb000"; c.font = "700 64px " + MONO; c.fillText(q[1], x, pad + 62);
       var w = c.measureText(q[1]).width;
-      c.fillStyle = T.ink2; c.font = "600 22px Arial, sans-serif"; c.fillText(q[0], x, pad + 96);
+      /* the name is centred under its figure */
+      c.textAlign = "center"; c.fillStyle = T.ink2; c.font = "600 22px Arial, sans-serif"; c.fillText(q[0], x - w / 2, pad + 96);
       x -= w + gap;
     });
     var map = iceMap({ size: opts.size, data: opts.round.data, settings: opts.settings, width: 1790, theme: "dark", scale: 1.5, labelMax: 26 });
