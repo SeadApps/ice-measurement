@@ -154,18 +154,30 @@
     var vals = Object.keys(opts.round.data || {}).map(function (k) { return R.readingValue(opts.round.data[k]); }).filter(isFinite);
     var avg = vals.length ? vals.reduce(function (a, b) { return a + b; }, 0) / vals.length : 0;
     c.textBaseline = "alphabetic"; c.textAlign = "left";
-    c.fillStyle = T.ink; c.font = "800 52px Arial, sans-serif"; c.fillText((opts.facility + " \u00b7 " + opts.sheet).toUpperCase(), pad, pad + 48);
+    /* the three figures, scoreboard style, at the right. Measured first: the lines at the left are fitted to the room they leave. */
+    var stats = vals.length ? [["THINNEST", eighths(Math.min.apply(null, vals))], ["AVERAGE", avg.toFixed(2) + "″"], ["THICKEST", eighths(Math.max.apply(null, vals))]] : [];
+    c.font = "700 64px " + MONO;
+    var gap = 56, statsW = stats.reduce(function (a, q) { return a + c.measureText(q[1]).width; }, 0) + gap * Math.max(0, stats.length - 1);
+    var room = W - pad - (stats.length ? statsW + gap + pad : pad);
+    /* a line of text no wider than `max`: the size comes down to `min`, and past that the end is cut with an ellipsis */
+    function fitLine(text, px, min, max, font) {
+      var size = px; c.font = font(size);
+      while (size > min && c.measureText(text).width > max) { size -= 2; c.font = font(size); }
+      while (text.length > 1 && c.measureText(text).width > max) { text = text.slice(0, -2) + "…"; }
+      return { text: text, size: size };
+    }
+    var t1 = fitLine((opts.facility + " · " + opts.sheet).toUpperCase(), 52, 34, room, function (n) { return "800 " + n + "px Arial, sans-serif"; });
+    c.fillStyle = T.ink; c.font = "800 " + t1.size + "px Arial, sans-serif"; c.fillText(t1.text, pad, pad + 48);
     var d = new Date(opts.round.date);
-    var when = d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" }) + " \u00b7 " + d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
-    c.fillStyle = "#ffb000"; c.font = "600 30px " + MONO; c.fillText("LATEST ROUND  " + when.toUpperCase() + "  \u00b7  " + vals.length + " READINGS", pad, pad + 92);
-    /* the three figures, scoreboard style, at the right */
-    var stats = vals.length ? [["THINNEST", eighths(Math.min.apply(null, vals))], ["AVERAGE", avg.toFixed(2) + "\u2033"], ["THICKEST", eighths(Math.max.apply(null, vals))]] : [];
+    var when = d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" }) + " · " + d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+    var t2 = fitLine("LATEST ROUND  " + when.toUpperCase(), 30, 20, room, function (n) { return "600 " + n + "px " + MONO; });
+    c.fillStyle = "#ffb000"; c.font = "600 " + t2.size + "px " + MONO; c.fillText(t2.text, pad, pad + 92);
     var x = W - pad;
     stats.slice().reverse().forEach(function (q) {
       c.textAlign = "right"; c.fillStyle = "#ffb000"; c.font = "700 64px " + MONO; c.fillText(q[1], x, pad + 62);
       var w = c.measureText(q[1]).width;
       c.fillStyle = T.ink2; c.font = "600 22px Arial, sans-serif"; c.fillText(q[0], x, pad + 96);
-      x -= w + 56;
+      x -= w + gap;
     });
     var map = iceMap({ size: opts.size, data: opts.round.data, settings: opts.settings, width: 1790, theme: "dark", scale: 1.5, labelMax: 26 });
     var top = pad + 126, hh = Math.min(map.height, H - top - 12);
