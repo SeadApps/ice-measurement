@@ -109,8 +109,9 @@
 
     <div class="legend" id="legend"></div>
 
-    <div class="card readout">
-      <div class="head"><span class="eyebrow">Readout</span><span class="eyebrow" id="targetNote">target 1½″</span></div>
+    <!-- Two folds, both closed until asked: the figures for fine tuning, then what needs attention. -->
+    <details class="card readout fold" id="roFold">
+      <summary class="head"><span class="eyebrow">Readout</span><span class="eyebrow" id="targetNote">target 1½″</span></summary>
       <div class="ro-grid">
         <div class="ro-block">
           <div class="stat-grid">
@@ -131,11 +132,13 @@
           <div class="plan" id="plan">No readings yet.</div>
           <div class="trendline" id="trendline"></div>
         </div>
-        <div class="ro-block todo-block">
-          <div class="todo"><h4>Needs attention</h4><ul id="todo"><li class="empty">No readings yet.</li></ul></div>
-        </div>
       </div>
-    </div>
+    </details>
+
+    <details class="card readout fold needs" id="needsFold">
+      <summary class="head"><span class="eyebrow">Needs attention<span id="needsCount"></span></span></summary>
+      <div class="todo"><ul id="todo"><li class="empty">No readings yet.</li></ul></div>
+    </details>
   </main>
 
   <footer class="actions">

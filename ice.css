@@ -172,11 +172,18 @@
   .stage{display:flex;flex-direction:column;gap:12px;min-width:0}
   .readout .ro-grid{display:flex;flex-wrap:wrap;gap:12px}
   .readout .ro-block{flex:1 1 158px;min-width:0}
-  .readout .ro-block.todo-block{flex:2 1 238px}
   .readout .ro-block.plan-block{display:flex;flex-direction:column;gap:8px}
   .readout .ro-grid .stat-grid,.readout .ro-grid .zones,.readout .ro-grid .extreme,.readout .ro-grid .plan,.readout .ro-grid .trendline{margin-bottom:0}
-  .readout .ro-grid .todo{border-top:0;padding-top:0}
-  .readout .ro-grid .todo ul{max-height:118px}
+  /* the Readout and Needs attention folds: a bar that opens, a caret that turns, closed by default */
+  .card.fold>summary.head{list-style:none;cursor:pointer;margin-bottom:0}
+  .fold>summary::-webkit-details-marker{display:none}
+  .fold>summary .eyebrow:first-child::before{content:"\25b8\00a0";color:var(--ink-faint)}
+  .fold[open]>summary .eyebrow:first-child::before{content:"\25be\00a0"}
+  .card.fold[open]>summary.head{margin-bottom:10px}
+  .fold>summary:hover .eyebrow{color:var(--ink)}
+  .fold>summary:focus-visible{outline:2px solid var(--frost);outline-offset:3px;border-radius:3px}
+  .fold .todo{border-top:0;padding-top:0}
+  .fold .todo ul{max-height:260px}
   .rink-card{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:12px;position:relative;overflow:hidden}
   .sel-readout{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap;color:var(--ink)}
   .sel-readout .where{font-family:var(--mono);font-size:14px}.sel-readout .where .zone{color:var(--frost)}

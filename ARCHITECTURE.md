@@ -15,7 +15,7 @@ glass-data.js  Conway's survey of its own glass (DATA), split out of glass-core.
 flags.js       the flag record: raise, resolve, reopen, merge; shared by the shell, Ice and Glass
 ice.html       Ice Manager: the page, its markup and its boot; the script is split into
   ice-core.js    the model with no page in it: geometry and spots, the sixteen labels and units, state, bands, saving, the interpolation
-  ice-rink.js    the Rink view: map, live canvas, legend, readout, Compare to, exports (CSV, image, print)
+  ice-rink.js    the Rink view: map, live canvas, legend, the Readout and Needs attention folds, Compare to, exports (CSV, image, print)
   ice-trends.js  the Trends page: series by sheet, third or spot, and the rounds list
   ice-build.js   the Measurement builder: entry, undo, notes, new round, round complete, import, clear, the in-page confirmation
   ice-prefs.js   Preferences as a window of steppers, the rounds list, backup and restore
@@ -685,7 +685,7 @@ node dev/whotest.js        # 18 checks: nobody types their name; the bar names t
 node dev/widthstest.js     # 25 checks: a facility's one-tap widths (default 43/48, no record until changed); only a Manager or Admin resolves or reopens a flag
 ```
 
-2087 checks in all, over 64 suites. Tests point `window.__SYNC_CONFIG__` at the fake via
+2103 checks in all, over 65 suites. Tests point `window.__SYNC_CONFIG__` at the fake via
 `addInitScript`; the real pages never read it.
 
 **Lessons from the access work, each of which cost a debugging session:**
@@ -1188,3 +1188,6 @@ way, so it can still be loaded once from the account menu (`glassbackuptest`).
 
 ### Glass at a rink that is not Conway
 Conway's glass is compiled into the program and is bound to Conway's sheet by a `glass_binding` record. A sheet with no glass of its own shows an empty state ("Open the Builder"), never Conway's drawing. Only an Admin's device creates the binding (`ensureBinding`, glass-core.js): a scoped person's device would otherwise bind Conway's glass to its own first sheet. Scoped devices take the binding from the server (tests seed it with `k.bindConway()`).
+
+### The Rink view's two folds
+Under the map and the colour key the Rink view has two `<details class="card readout fold">` bars, both closed until asked: **Readout** (the figures: average, in ideal, the thirds, thinnest and thickest, the flood and shave plan) and **Needs attention** (one line per spot to flood or shave, with a count on the closed bar, left off when there is nothing). Both carry `.readout`, so the Measurement builder page hides them with the rest of the Rink view's readout. A closed `<details>` keeps the layout size of what is folded away, so a test must not take `offsetWidth` as proof that something is on the page (see `vis()` in `dev/readouttest.js`).
