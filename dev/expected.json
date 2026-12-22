@@ -25,6 +25,7 @@
   "glassinvtest": 23,
   "glassbuildtest": 30,
   "glassscopetest": 15,
+  "readouttest": 16,
   "glasslaptoptest": 9,
   "glassbackuptest": 20,
   "handovertest": 40,

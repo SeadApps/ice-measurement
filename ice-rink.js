@@ -104,7 +104,7 @@ function refresh(){if(selIdx>=POINTS.length)selIdx=0;if(guidedPos>=guidedOrder.l
 function renderStats(){const d=data(),rows=[];for(const k in d){const[x,y]=k.split(",").map(Number);rows.push({x,y,zone:zoneOf({x,y}),lab:d[k],v:decOf.get(d[k])});}
   $("targetNote").textContent="target "+fmtSet(EF().target);
   if(!rows.length){$("stAvg").textContent="—";$("stIdeal").textContent="—";$("zL").textContent=$("zN").textContent=$("zR").textContent="—";
-    setTag($("stMinTag"),null);$("stMinZone").textContent="";setTag($("stMaxTag"),null);$("stMaxZone").textContent="";$("plan").textContent="No readings yet — tap a point to start.";$("trendline").classList.remove("on");$("todo").innerHTML='<li class="empty">No readings yet.</li>';return;}
+    setTag($("stMinTag"),null);$("stMinZone").textContent="";setTag($("stMaxTag"),null);$("stMaxZone").textContent="";$("plan").textContent="No readings yet — tap a point to start.";$("trendline").classList.remove("on");$("todo").innerHTML='<li class="empty">No readings yet.</li>';$("needsCount").textContent="";return;}
   const avg=rows.reduce((s,r)=>s+r.v,0)/rows.length;$("stAvg").innerHTML=fmtNumHTML(avg);
   const ideal=rows.filter(r=>bandOf(r.v).key==="ideal").length;$("stIdeal").innerHTML=ideal+'<small> / '+rows.length+'</small>';
   const za=[[],[],[]];rows.forEach(r=>za[thirdOf(r.x)].push(r.v));const zt=a=>a.length?fmtNum(a.reduce((x,y)=>x+y,0)/a.length):'—';
@@ -117,7 +117,9 @@ function renderStats(){const d=data(),rows=[];for(const k in d){const[x,y]=k.spl
     if(nd){tl.classList.add("on");tl.innerHTML=`vs ${fmtDate(base.date)}: avg <b>${fmtDelta(sumd/nd)}</b> · ${thinner} thinner, ${thicker} thicker`;}else tl.classList.remove("on");}else tl.classList.remove("on");
   let html="";flood.sort((a,b)=>a.v-b.v).forEach(r=>{html+=`<li><span class="pip" style="background:${bandOf(r.v).color}"></span><span class="z">${r.zone}</span><span class="t">flood · ${fmtLabel(r.lab)}</span></li>`;});
   shave.sort((a,b)=>b.v-a.v).forEach(r=>{html+=`<li><span class="pip" style="background:${bandOf(r.v).color}"></span><span class="z">${r.zone}</span><span class="t">shave · ${fmtLabel(r.lab)}</span></li>`;});
-  $("todo").innerHTML=html||'<li class="empty">All logged points are in range. Nice sheet.</li>';}
+  $("todo").innerHTML=html||'<li class="empty">All logged points are in range. Nice sheet.</li>';
+  /* the count shows on the closed fold, so there is no need to open it to know whether something needs doing */
+  $("needsCount").textContent=flood.length+shave.length?" \u00b7 "+(flood.length+shave.length):"";}
 const attFlood=()=>EF().tieAttention?EF().edges[1]:EF().floodBelow, attShave=()=>EF().tieAttention?EF().edges[2]:EF().shaveAbove;
 function setTag(el,r){if(!r){el.textContent="—";el.style.background="transparent";el.style.color="";return;}const b=bandOf(r.v);el.textContent=fmtLabel(r.lab);el.style.background=b.color;el.style.color=(b.key==="ideal"||b.key==="low")?"#0d1620":"#fff";}
 
